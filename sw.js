@@ -1,5 +1,5 @@
 /* HIFZ service worker: app shell (network first); audio, fonts and UI fonts cache first */
-const VERSION = '4.1.1';
+const VERSION = '4.1.2';
 const SHELL = 'hifz-shell-' + VERSION, AUDIO = 'hifz-audio-v1', FONTS = 'hifz-fonts-v1', UI = 'hifz-ui-v1';
 const FILES = ['./', 'index.html', 'mushaf.js', 'themes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(UI, e.request)); return; }
   if (u.hostname === 'everyayah.com') { e.respondWith(audio(e.request)); return; }
   if (u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(x => x.put(e.request, c)); } return r; })
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(x => x.put(e.request, c)); } return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
 });
 async function cacheFirst(name, req) {
