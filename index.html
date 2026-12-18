@@ -70,7 +70,17 @@ h1{font-size:28px;margin:0;color:var(--gold);font-weight:800;letter-spacing:0}
 .g.e{color:var(--gold)}
 .pgno{text-align:center;font-size:18px;font-weight:700;color:var(--mute)}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:10px 0}
+.tb{margin:12px auto 0;max-width:620px;text-align:center;font-family:"Tajawal",var(--ui),sans-serif}
+.tbr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
+.tbb{min-height:44px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px "Tajawal",var(--ui),sans-serif;cursor:pointer;white-space:nowrap}
+.tbb.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--on);font-weight:800;padding:0 14px}
+.tbb.ok{border-color:var(--gold);color:var(--gold2)}.tbb.ok.undo{opacity:.75}
+.tbb[aria-pressed=true]{border:2px solid var(--gold)}.tbb:disabled{opacity:.45}
+.tbs{display:inline-flex;align-items:center;gap:6px;font:700 15px "Tajawal",var(--ui),sans-serif;color:var(--mute)}
+.tbs select{width:auto;min-width:52px;min-height:44px;border-radius:999px;padding:0 6px;font:700 16px "Tajawal",var(--ui),sans-serif}
+.tb .seg{border-radius:999px}.tb .seg button{font:700 15px "Tajawal",var(--ui),sans-serif;padding:0 10px;min-height:44px}
+.tb .stat{text-align:center;font-size:15px}
+.tb .more{margin-top:4px}.tb .more summary{text-align:center;font-size:15px}.tb .more .pre{justify-content:center}.tb .more .opts{text-align:start}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
 .seg button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:16px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--on)}
@@ -161,38 +171,33 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
   <div class="sheet"><div class="in" id="pin"><div class="page" id="page"></div><div class="load" id="load">جاري تحميل خط مصحف المدينة…</div></div></div>
   <div class="pnav"><button class="btn sm" id="pPrev" aria-label="الصفحة السابقة">→ السابقة</button><span class="pgno" id="pgno"></span><button class="btn sm" id="pNext" aria-label="الصفحة التالية">التالية ←</button></div>
 
-  <div class="tools">
-    <div class="seg" role="group" aria-label="الإخفاء">
-      <button data-hide="none" aria-pressed="true">إظهار</button>
-      <button data-hide="range" aria-pressed="false">إخفاء المقطع</button>
-      <button data-hide="page" aria-pressed="false">إخفاء الصفحة</button>
+  <div class="tb">
+    <div class="tbr">
+      <button class="tbb pri" id="play" aria-label="تشغيل">▶ تشغيل</button>
+      <label class="tbs"><select id="rFrom" aria-label="من آية"></select>–<select id="rTo" aria-label="إلى آية"></select></label>
+      <button class="tbb ok" id="doneR">✓ حفظته</button>
+      <button class="tbb" id="testB">اختبرني</button>
+      <div class="seg" role="group" aria-label="الإخفاء"><button data-hide="none" aria-pressed="true">إظهار</button><button data-hide="range" aria-pressed="false">أخفِ المقطع</button><button data-hide="page" aria-pressed="false">أخفِ الصفحة</button></div>
+      <div class="seg" role="group" aria-label="مساعدة"><button id="cue" aria-pressed="false">أول كلمة</button><button id="nextW">كشف</button></div>
     </div>
-    <div class="seg" role="group" aria-label="مساعدة"><button id="cue" aria-pressed="false">أول كلمة بالسطر</button><button id="nextW">كشف التالي</button></div>
-  </div>
-
-  <div class="card player">
-    <div class="rng">
-      <span class="sub">من آية</span><select id="rFrom"></select>
-      <span class="sub">إلى آية</span><select id="rTo"></select>
-    </div>
-    <div class="pre"><button class="btn sm" data-pre="ward">ورد اليوم</button><button class="btn sm" data-pre="page">هذه الصفحة</button><button class="btn sm" data-pre="surah">السورة كاملة</button><button class="btn sm" id="grade">قيّم تسميعي</button><button class="btn sm" id="testB">اختبرني</button></div>
-    <div class="play"><button class="btn pri" id="play">▶ تشغيل</button><button class="btn" id="loopB" aria-pressed="true">🔁 تكرار مستمر: يعمل</button><button class="btn" id="stop" disabled>إيقاف</button></div>
     <div class="stat" id="pstat">المس أي آية في الصفحة لتختارها.</div>
-    <button class="btn done" id="doneR">✓ تم حفظ هذا المقطع</button>
-    <details class="why" style="margin-top:10px"><summary>إعدادات التلاوة والتكرار</summary><div class="opts">
+    <details class="why more"><summary>المزيد</summary>
+      <div class="pre"><button class="tbb" data-pre="ward">ورد اليوم</button><button class="tbb" data-pre="page">هذه الصفحة</button><button class="tbb" data-pre="surah">السورة كاملة</button><button class="tbb" id="grade">قيّم تسميعي</button><button class="tbb" id="loopB" aria-pressed="true">🔁 تكرار مستمر</button><button class="tbb" id="stop" disabled>⏹ إيقاف</button></div>
+      <div class="opts">
       <label>تكرار كل آية<select id="oRep"></select></label>
       <label>الحفظ التراكمي<select id="oCum"><option value="0">متوقف</option><option value="all">ربط من بداية المقطع</option><option value="3">ربط آخر ٣ آيات</option></select></label>
       <label>تكرار الربط (في التراكمي)<select id="oLrep"></select></label>
       <label>عدد دورات المقطع (عند إيقاف التكرار المستمر)<select id="oLoop"></select></label>
       <label>مهلة للترديد بعد كل آية<select id="oGap"><option value="0">بدون</option><option value="2">ثانيتان</option><option value="4">٤ ثوانٍ</option><option value="8">٨ ثوانٍ</option><option value="-1">بقدر مدة الآية</option></select></label>
       <label>سرعة التلاوة<select id="oSpd"><option value="0.75">٠٫٧٥</option><option value="0.9">٠٫٩</option><option value="1">عادية</option><option value="1.15">١٫١٥</option><option value="1.3">١٫٣</option></select></label>
-    </div></details>
+    </div>
+    </details>
   </div>
 </section>
 
 <section id="plan" hidden></section>
 <section id="stats" hidden></section>
-<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫٣</b></p>
+<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫٤</b></p>
 <div class="sig">ɖʀ.ʍօӄʀɛɖ</div>
 </div>
 
@@ -495,7 +500,7 @@ function kpiHtml(K,full){
 function progBox(){const K=kpi(),ids=todayNew(),td=ids.filter(isHfz).length;
   $('prog').innerHTML=kpiHtml(K)+(ids.length?'<div class="sub">ورد اليوم: '+ar(td)+' من '+ar(ids.length)+' آيات من '+sName(S.settings.hs)+'</div>':'');
   const kd=$('kpiD');if(kd)kd.addEventListener('toggle',()=>{if(S.settings.kpiOpen!==kd.open){S.settings.kpiOpen=kd.open;saveS()}});
-  const all=[...Array(R.to-R.from+1)].every((_,i)=>isHfz(R.from+i));const b=$('doneR');b.textContent=all?'↺ إلغاء تعليم حفظ المقطع ('+rlab(R.from,R.to)+')':'✓ تم حفظ '+rlab(R.from,R.to);b.dataset.on=all?'0':'1';b.className=all?'btn done undo':'btn done'}
+  const all=[...Array(R.to-R.from+1)].every((_,i)=>isHfz(R.from+i));const b=$('doneR');b.textContent=all?'↺ إلغاء الحفظ':'✓ حفظته';b.title=rlab(R.from,R.to);b.dataset.on=all?'0':'1';b.className=all?'tbb ok undo':'tbb ok'}
 function todayLine(){progBox();const ids=todayNew(),P=dayPlan();
   $('todayLine').textContent=(ids.length?'ورد اليوم: '+rlab(ids[0],ids[ids.length-1]):'أتممت '+sName(S.settings.hs)+'، اختر سورة جديدة')+' · مراجعة '+ar(P.review.length)+(P.overdue?' (متأخرة '+ar(P.overdue)+')':'')+' · تثبيت '+ar(P.consol.length)+' · جديد '+ar(P.newIds.length);
   if(P.dueCount>20){const w=document.createElement('div');w.className='warn';w.textContent='تنبيه: '+ar(P.dueCount)+' آية مستحقة للمراجعة'+(P.deferred?'، أُجّل منها '+ar(P.deferred)+' حسب الأولوية':'')+'. ركّز على المراجعة قبل الجديد.';$('todayLine').appendChild(w)}}
@@ -631,7 +636,7 @@ $('act').addEventListener('click',e=>{if(e.target===$('act')){$('act').classList
 /* audio engine */
 const AUDIO='https://everyayah.com/data/Minshawy_Murattal_128kbps/';const au=$('au');let Pl=null,gapT=null;
 function cumSteps(){const pl=S.settings.pl,st=[];for(let v=R.from;v<=R.to;v++){st.push({a:v,b:v,n:pl.rep,t:'one'});if(v>R.from)st.push({a:pl.cum==='3'?Math.max(R.from,v-2):R.from,b:v,n:pl.lrep||2,t:'link'})}return st}
-function start(){stop();const pl=S.settings.pl;Pl={v:R.from,k:1,c:1,rep:pl.rep,loop:loopN(),cum:pl.cum&&R.to>R.from?cumSteps():null,si:0,pass:1};au.playbackRate=pl.spd;$('stop').disabled=false;$('play').textContent='❚❚ إيقاف مؤقت';playCur()}
+function start(){stop();const pl=S.settings.pl;Pl={v:R.from,k:1,c:1,rep:pl.rep,loop:loopN(),cum:pl.cum&&R.to>R.from?cumSteps():null,si:0,pass:1};au.playbackRate=pl.spd;$('stop').disabled=false;$('play').textContent='❚❚ إيقاف';playCur()}
 function playCur(){const v=Pl.v;cur=v;if(vPage[v]!==page&&!onPage(v))showPage(vPage[v]).then(()=>{});else paint();
   au.src=AUDIO+pad(AS[v])+pad(AV[v])+'.mp3';au.playbackRate=S.settings.pl.spd;au.play().catch(()=>{$('pstat').textContent='اضغط تشغيل للمتابعة (المتصفح أوقف الصوت).';pauseUI()});status2()}
 function status2(){if(!Pl)return;if(Pl.cum){const s=Pl.cum[Pl.si];$('pstat').textContent='تراكمي '+ar(Pl.si+1)+' من '+ar(Pl.cum.length)+' · '+(s.t==='one'?'آية '+lab(Pl.v)+' منفردة · المرة '+ar(Pl.pass)+' من '+ar(s.n):'ربط '+rlab(s.a,s.b)+' · المرة '+ar(Pl.pass)+' من '+ar(s.n)+' · آية '+lab(Pl.v));return}$('pstat').textContent='آية '+lab(Pl.v)+' · التكرار '+ar(Pl.k)+' من '+ar(Pl.rep)+(Pl.loop===0?' · الدورة '+ar(Pl.c)+' (بلا توقف)':Pl.loop>1?' · الدورة '+ar(Pl.c)+' من '+ar(Pl.loop):'')}
@@ -649,7 +654,7 @@ function advance(){if(!Pl)return;const pl=S.settings.pl;Pl.rep=pl.rep;Pl.loop=lo
   playCur()}
 function pauseUI(){$('play').textContent='▶ متابعة'}
 function stop(){clearTimeout(gapT);au.pause();Pl=null;cur=0;$('stop').disabled=true;$('play').textContent='▶ تشغيل';paint()}
-$('play').onclick=()=>{if(!Pl)return start();if(au.paused){au.play().catch(()=>{});$('play').textContent='❚❚ إيقاف مؤقت'}else{clearTimeout(gapT);au.pause();pauseUI()}};
+$('play').onclick=()=>{if(!Pl)return start();if(au.paused){au.play().catch(()=>{});$('play').textContent='❚❚ إيقاف'}else{clearTimeout(gapT);au.pause();pauseUI()}};
 $('stop').onclick=stop;
 $('doneR').onclick=()=>{const on=$('doneR').dataset.on==='1';markHfz(R.from,R.to,on);todayLine();paint();$('pstat').textContent=on?'أحسنت! سُجّلت '+rlab(R.from,R.to)+' محفوظة، وستظهر للمراجعة غداً.':'أُلغي تعليم الحفظ للمقطع '+rlab(R.from,R.to)+'.'};
 function paintLoop(){const on=S.settings.loopOn!==false;$('loopB').setAttribute('aria-pressed',on);$('loopB').textContent='🔁 تكرار مستمر: '+(on?'يعمل':'متوقف');$('oLoop').disabled=on}

@@ -1,5 +1,5 @@
 /* HIFZ service worker: app shell (network first); audio, fonts and UI fonts cache first */
-const VERSION = '4.3.0';
+const VERSION = '4.4.0';
 const SHELL = 'hifz-shell-' + VERSION, AUDIO = 'hifz-audio-v1', FONTS = 'hifz-fonts-v1', UI = 'hifz-ui-v1';
 const FILES = ['./', 'index.html', 'mushaf.js', 'themes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
