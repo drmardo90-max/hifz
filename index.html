@@ -16,7 +16,9 @@
 --bg:#090807;--paper:#15120d;--ink:#f4ead2;--mute:#c9b88f;--green:#d9b44a;--gold:#d9b44a;--gold2:#f0d27a;
 --line:#3d331f;--weak:#e8735c;--rev:#b39a5a;--mem:#d9b44a;--new:#2c271d;--mask:#3a3120;
 --hl:#4d3c10;--sel:#33291a;--page:#0f0d09;--ptext:#f3e7c7}
-:root.ivory{--page:#fbf4e1;--ptext:#17120a;--mask:#e8dcbc;--hl:#f3dc93;--sel:#efe4c4}
+:root{--on:#0b0906;--onw:#0b0906}
+.sig{text-align:center;font-size:20px;color:var(--gold2);margin:18px 0 4px;font-family:system-ui,sans-serif;letter-spacing:.5px}
+.h1r{display:flex;align-items:center;gap:8px}.thb{min-height:40px;min-width:44px;padding:0 8px;font-size:20px}
 *{box-sizing:border-box;min-width:0}
 :root{--ui:"Cairo"}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 var(--ui),system-ui,sans-serif;overflow-x:clip}
@@ -27,9 +29,9 @@ h1{font-size:28px;margin:0;color:var(--gold);font-weight:800;letter-spacing:0}
 .sync{font-size:14px;color:var(--mute)}
 .top{display:flex;gap:6px}
 .btn{min-height:46px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;font-size:17px}
-.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:#0b0906;font-weight:800}
-.btn.ok{background:var(--gold);border-color:var(--gold);color:#0b0906;font-weight:800}
-.btn.bad{background:var(--weak);border-color:var(--weak);color:#0b0906;font-weight:800}
+.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--on);font-weight:800}
+.btn.ok{background:var(--gold);border-color:var(--gold);color:var(--on);font-weight:800}
+.btn.bad{background:var(--weak);border-color:var(--weak);color:var(--onw);font-weight:800}
 .btn[data-uif][aria-pressed=true]{border:2px solid var(--gold)}
 .btn.sm{min-height:42px;padding:0 12px;font-size:16px}
 .btn:disabled{opacity:.45}
@@ -50,7 +52,7 @@ h1{font-size:28px;margin:0;color:var(--gold);font-weight:800;letter-spacing:0}
 .nums b{font-size:30px;color:var(--gold2)}
 .prog .bar{margin:8px 0 4px}
 .btn.done.undo{background:var(--paper)!important;color:var(--gold2)!important;border-color:var(--gold)}
-.btn.done{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#0b0906!important;font-weight:800;width:100%;min-height:56px;font-size:19px;margin-top:10px;background:var(--mem);border-color:var(--mem);color:var(--paper)}
+.btn.done{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:var(--on)!important;font-weight:800;width:100%;min-height:56px;font-size:19px;margin-top:10px;background:var(--mem);border-color:var(--mem);color:var(--paper)}
 .sheet{background:var(--page);color:var(--ptext);border:2px solid var(--gold);border-radius:6px;padding:3px;box-shadow:0 6px 24px rgb(0 0 0/.12)}
 .sheet>.in{border:1px solid var(--gold);border-radius:3px;padding:3.5% 3% 2%;position:relative;touch-action:pan-y}
 .page{visibility:hidden}.page.ready{visibility:visible}
@@ -71,7 +73,7 @@ h1{font-size:28px;margin:0;color:var(--gold);font-weight:800;letter-spacing:0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:10px 0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
 .seg button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:16px;font-weight:700}
-.seg button[aria-pressed=true]{background:var(--gold);color:#0b0906}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--on)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
 .player .rng{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 8px;align-items:center}
 .player .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -92,7 +94,7 @@ select{min-height:46px;font-size:17px;font-weight:600;border:1px solid var(--lin
 .grow{display:grid;grid-template-columns:2.2em repeat(4,minmax(0,1fr));gap:4px;align-items:center}
 .grow b{color:var(--gold2);text-align:center;font-size:18px}
 .gb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;font-weight:700;padding:2px;line-height:1.2;cursor:pointer}
-.gb.on.ok{background:var(--gold);color:#0b0906;border-color:var(--gold)}.gb.on.bad{background:var(--weak);color:#0b0906;border-color:var(--weak)}
+.gb.on.ok{background:var(--gold);color:var(--on);border-color:var(--gold)}.gb.on.bad{background:var(--weak);color:var(--onw);border-color:var(--weak)}
 .act{max-height:88vh;overflow:auto}
 .bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .bs{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:2px}
@@ -110,7 +112,7 @@ table.lg{width:100%;border-collapse:collapse;font-size:15px}table.lg th,table.lg
 textarea{width:100%;min-height:110px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font:14px/1.4 monospace;direction:ltr}
 .chip{min-width:44px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer}
 .chip.bad{background:var(--weak);color:#fff;border-color:var(--weak)}
-.s-new{background:var(--new);color:var(--ink)}.s-rev{background:var(--rev);color:#0b0906}.s-mem{background:var(--mem);color:#0b0906}.s-weak{background:var(--weak);color:#0b0906}
+.s-new{background:var(--new);color:var(--ink)}.s-rev{background:var(--rev);color:var(--on)}.s-mem{background:var(--mem);color:var(--on)}.s-weak{background:var(--weak);color:var(--onw)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stats div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px}
 .stats b{display:block;font-size:28px}.stats span{font-size:14px;color:var(--mute)}
@@ -144,7 +146,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 <body>
 <div class="wrap">
 <header>
-  <div><h1>حفظ</h1><div class="sync" id="sync">يتم التحميل…</div></div>
+  <div><div class="h1r"><h1>حفظ</h1><button class="btn thb" id="thB" aria-label="الألوان">🎨</button></div><div class="sync" id="sync">يتم التحميل…</div></div>
   <div class="top"><button class="btn pri" id="vM" aria-pressed="true">المصحف</button><button class="btn" id="vP" aria-pressed="false">خطتي</button><button class="btn" id="vS" aria-pressed="false">إحصاءاتي</button></div>
 </header>
 
@@ -196,13 +198,15 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 <section id="plan" hidden></section>
 <section id="stats" hidden></section>
-<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫٠</b></p>
+<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫١</b></p>
+<div class="sig">𓂆 ɖʀ.ʍօӄʀɛɖ ✌</div>
 </div>
 
 <div class="act" id="act"><h3 id="actT"></h3><div class="row" id="actB"></div></div>
 <div class="dlg" id="dlg"><div class="card" style="max-width:380px"><p id="dlgT"></p><div class="chips"><button class="btn bad" id="dlgY">نعم، امسح</button><button class="btn" id="dlgN">إلغاء</button></div></div></div>
 <audio id="au" preload="auto"></audio>
 <script src="mushaf.js"></script>
+<script src="themes.js"></script>
 <script>
 /* hifz core v3: pure logic, no DOM. Shared by the page and the Node tests. */
 const HC=(()=>{
@@ -709,7 +713,7 @@ function renderPlan(){
   // settings
   h+='<div class="card"><h2>الإعدادات</h2><label class="f">عدد الآيات الجديدة يومياً<select id="sT">'+[1,2,3,4,5,6,7,8,10,12,15,20].map(v=>'<option value="'+v+'"'+(v===s.target?' selected':'')+'>'+ar(v)+'</option>').join('')+'</select></label>'+
    '<label class="f">الحد الأقصى للمراجعة يومياً<select id="sCap">'+[10,15,20,25,30,40,50,99].map(v=>'<option value="'+v+'"'+(v===s.revCap?' selected':'')+'>'+ar(v)+'</option>').join('')+'</select></label>'+
-   '<label class="f">لون صفحة المصحف<select id="sPg"><option value="dark"'+(s.pgTone!=='ivory'?' selected':'')+'>أسود مع ذهبي</option><option value="ivory"'+(s.pgTone==='ivory'?' selected':'')+'>عاجي (ورق المصحف)</option></select></label>'+
+   '<h3>الألوان حسب مزاجك</h3><div class="thms">'+THEMES.map(x=>themeSwatch(x,x.k===curTheme())).join('')+'</div>'+
    '<label class="f">خط الواجهة<select id="sF">'+UIF.map(([f,l])=>'<option value="'+f+'"'+(f===uiFont()?' selected':'')+' style="font-family:\''+f+'\'">'+l+'</option>').join('')+'</select></label>'+
    '<div class="chips" style="margin:8px 0">'+UIF.map(([f,l])=>'<button class="btn sm" data-uif="'+f+'" style="font-family:\''+f+'\'"'+(f===uiFont()?' aria-pressed="true"':'')+'>'+l.split(':')[0]+': ورد اليوم</button>').join('')+'</div>'+
    '<label class="f" style="border:0">القارئ<span>محمد صديق المنشاوي (مرتل)</span></label></div>';
@@ -733,7 +737,7 @@ function mergeIn(o,ok){snapshot('قبل الاستيراد');const have=new Set(
   for(const d in o.time||{}){const a=o.time[d]||{},b=S.time[d]||{};S.time[d]={n:Math.max(+a.n||0,b.n||0),r:Math.max(+a.r||0,b.r||0)}}
   for(const d in o.ward||{})if(!S.ward[d]&&Array.isArray(o.ward[d]))S.ward[d]=o.ward[d];
   recompute();saveLocal();if(dbReady){new Set(nw.map(e=>e.d)).forEach(d=>q(()=>pushDay(d)));saveMk();saveTime()}return nw.length}
-$('plan').addEventListener('click',async e=>{const t=e.target;const ts=t.closest('[data-test]');if(ts){if(!startTest(ts.dataset.test))$('tmsg').textContent=ts.dataset.test==='h'?'لا توجد آيات صعبة مسجلة بعد.':'لا توجد آيات محفوظة كافية لهذا الاختبار. علّم آيات محفوظة أولاً.';return}const uf=t.closest('[data-uif]');if(uf){setUiFont(uf.dataset.uif);return}
+$('plan').addEventListener('click',async e=>{const t=e.target;const ts=t.closest('[data-test]');if(ts){if(!startTest(ts.dataset.test))$('tmsg').textContent=ts.dataset.test==='h'?'لا توجد آيات صعبة مسجلة بعد.':'لا توجد آيات محفوظة كافية لهذا الاختبار. علّم آيات محفوظة أولاً.';return}const th=t.closest('[data-thm]');if(th){setTheme(th.dataset.thm);renderPlan();return}const uf=t.closest('[data-uif]');if(uf){setUiFont(uf.dataset.uif);return}
   const pz=t.closest('[data-ps]');if(pz){planS=+pz.dataset.ps;renderPlan();document.querySelector('#plan .card:nth-child(3)').scrollIntoView({block:'start'});return}
   const g=t.closest('[data-go]');if(g){const v=+g.dataset.go;setView('mus');setRange(v,v,true);return}
   const r=t.closest('[data-run]');if(r){const[a,b,hd]=r.dataset.run.split('-');setView('mus');hide=hd;rev=new Set();document.querySelectorAll('[data-hide]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hide===hd));setRange(+a,+b,true);return}
@@ -752,7 +756,7 @@ $('plan').addEventListener('click',async e=>{const t=e.target;const ts=t.closest
 $('plan').addEventListener('change',e=>{const id=e.target.id;
   if(id==='impF'){const f=e.target.files[0];if(!f)return;f.text().then(x=>{$('impT').value=x;checkImport(x)});return}
   if(id==='sHs'){setHs(+e.target.value);planS=0;renderPlan();return}
-  if(id==='sF'){setUiFont(e.target.value);return}if(id==='sPg'){S.settings.pgTone=e.target.value;applyTone();saveS();return}
+  if(id==='sF'){setUiFont(e.target.value);return}
   if(id==='sTN'){S.settings.tN=+e.target.value;saveS();return}
   if(id==='sCap'){S.settings.revCap=+e.target.value;saveS();renderPlan();todayLine();return}
   if(id==='sT'){const s=S.settings;s.target=+e.target.value;if(s.day&&s.day.date===today()&&!s.day.ids.some(n=>status(n)!=='new'))s.day=null;saveS();renderPlan();todayLine()}});
@@ -811,7 +815,18 @@ let dlgAct=null;function ask(msg,yes,f){$('dlgT').textContent=msg;$('dlgY').text
 function uiFont(){return S.settings.uiFont||'Cairo'}
 function setUiFont(f){S.settings.uiFont=f;document.documentElement.style.setProperty('--ui','"'+f+'"');saveS();if(view==='plan')renderPlan()}
 document.documentElement.style.setProperty('--ui','"'+uiFont()+'"');
-function applyTone(){document.documentElement.classList.toggle('ivory',S.settings.pgTone==='ivory')}applyTone();
+function curTheme(){return S.settings.theme||(S.settings.pgTone==='ivory'?'ivory':'dark')}
+function applyTone(){const T=themeOf(curTheme()),r=document.documentElement.style,set=(k,v)=>r.setProperty(k,v);
+  set('--bg',T.bg);set('--paper',T.panel);set('--ink',T.ink);set('--mute',T.mute);set('--green',T.acc);set('--gold',T.acc);set('--gold2',T.acc2);
+  set('--line',T.line);set('--weak',T.weak);set('--rev','color-mix(in srgb,'+T.acc+' 55%,'+T.mute+')');set('--mem',T.acc);set('--new',T.track);
+  set('--mask',T.mask);set('--hl',T.hl);set('--sel',T.sel);set('--page',T.page);set('--ptext',T.ptext);set('--on',T.on);set('--onw',T.l?'#ffffff':'#0b0906');
+  r.colorScheme=T.l?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T.bg}
+function setTheme(k){S.settings.theme=k;applyTone();saveS()}
+{const st=document.createElement('style');st.textContent=THEME_CSS;document.head.appendChild(st)}
+applyTone();
+$('thB').onclick=()=>{$('actT').textContent='اختر الألوان حسب مزاجك';
+  const draw=()=>{$('actB').innerHTML='<div class="thms">'+THEMES.map(x=>themeSwatch(x,x.k===curTheme())).join('')+'</div><button class="btn" data-th="x" style="width:100%">تم</button>'};draw();
+  $('act').classList.add('on');$('actB').onclick=e=>{const b=e.target.closest('[data-thm]');if(b){setTheme(b.dataset.thm);draw();return}if(e.target.closest('[data-th]')){$('act').classList.remove('on');$('actB').onclick=null}}};
 function applyFontTone(){document.documentElement.style.setProperty('--ui','"'+uiFont()+'"');applyTone()}
 loadOpts();
 {const ps=S.settings.pos,ids=todayNew();

@@ -1,7 +1,7 @@
 /* HIFZ service worker: app shell (network first); audio, fonts and UI fonts cache first */
-const VERSION = '4.0.0';
+const VERSION = '4.1.0';
 const SHELL = 'hifz-shell-' + VERSION, AUDIO = 'hifz-audio-v1', FONTS = 'hifz-fonts-v1', UI = 'hifz-ui-v1';
-const FILES = ['./', 'index.html', 'mushaf.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'mushaf.js', 'themes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hifz-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
