@@ -181,7 +181,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
       <span class="sub">من آية</span><select id="rFrom"></select>
       <span class="sub">إلى آية</span><select id="rTo"></select>
     </div>
-    <div class="pre"><button class="btn sm" data-pre="ward">ورد اليوم</button><button class="btn sm" data-pre="page">هذه الصفحة</button><button class="btn sm" data-pre="surah">السورة كاملة</button><button class="btn sm" id="grade">قيّم تسميعي</button><button class="btn sm" id="testB">اختبر نفسي</button></div>
+    <div class="pre"><button class="btn sm" data-pre="ward">ورد اليوم</button><button class="btn sm" data-pre="page">هذه الصفحة</button><button class="btn sm" data-pre="surah">السورة كاملة</button><button class="btn sm" id="grade">قيّم تسميعي</button><button class="btn sm" id="testB">اختبرني</button></div>
     <button class="btn done" id="doneR">✓ تم حفظ هذا المقطع</button>
     <div class="opts">
       <label>تكرار كل آية<select id="oRep"></select></label>
@@ -198,7 +198,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 <section id="plan" hidden></section>
 <section id="stats" hidden></section>
-<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫١</b></p>
+<p class="src">رسم المصحف: خط مصحف المدينة النبوية ١٤٤١هـ (QCF4) بخط عثمان طه، مجمع الملك فهد لطباعة المصحف الشريف، بتخطيط الصفحات والأسطر كما في المطبوع. التحقق: نص مجمع الملك فهد (حفص، الإصدار ١٨). التلاوة: محمد صديق المنشاوي، مرتل (everyayah.com). <b>حفظ · الإصدار ٤٫٢</b></p>
 <div class="sig">ɖʀ.ʍօӄʀɛɖ</div>
 </div>
 
@@ -587,20 +587,22 @@ $('grade').onclick=()=>rangeGrader(R.from,R.to,null,null);
 
 /* self tests */
 let TS=null;
-const TNAME={c:'إكمال الآية',n:'الآية التالية',h:'الآيات كثيرة الخطأ',r:'عشوائي',s:'المقطع كاملاً'},TMODE={c:'t1',n:'t2',h:'t3',r:'t4',s:'t5'};
+const TNAME={q:'اختبرني',c:'إكمال الآية',n:'الآية التالية',h:'الآيات كثيرة الخطأ',r:'عشوائي',s:'المقطع كاملاً'},TMODE={q:'t0',c:'t1',n:'t2',h:'t3',r:'t4',s:'t5'};
 function pickW(pool,n,wf){const a=pool.slice(),out=[];while(a.length&&out.length<n){const w=a.map(wf),sum=w.reduce((x,y)=>x+y,0);let r=Math.random()*sum,i=0;while(i<a.length-1&&(r-=w[i])>0)i++;out.push(a.splice(i,1)[0])}return out}
 function testPool(type,n){const mem=[];for(let v=1;v<=N;v++)if(isHfz(v))mem.push(v);
   if(type==='c')return pickW(mem.filter(v=>(vWords[v]||0)>=3),n,v=>8-ST[v].L);
   if(type==='n')return pickW(mem.filter(v=>v<N&&AS[v+1]===AS[v]&&isHfz(v+1)&&vPage[v+1]===vPage[v]),n,v=>8-ST[v+1].L);
   if(type==='h')return HC.difficulty(S.ev,Object.keys(S.mk),N).slice(0,10).map(x=>x.v);
   if(type==='r')return pickW(mem,n,()=>1);
+  if(type==='q'){const P=dayPlan(),seen=new Set(),out=[];const add=v=>{if(out.length<n&&isHfz(v)&&!seen.has(v)){seen.add(v);out.push(v)}};
+    P.review.forEach(add);mem.filter(v=>status(v)==='weak').forEach(add);pickW(mem,n,v=>8-ST[v].L).forEach(add);return out}
   if(type==='s')return[R.from];return[]}
 const keepN=v=>{const n=vWords[v]||0;return Math.min(n-1,Math.max(2,Math.ceil(n/3)))};
 function testHide(w){const v=TS.q[TS.i],p=w.p||0;
   if(TS.type==='c')return w.v===v&&p>keepN(v);
   if(TS.type==='n')return w.v===v+1;
   if(TS.type==='h')return w.v===v;
-  if(TS.type==='r')return w.v===v&&p>1;
+  if(TS.type==='r'||TS.type==='q')return w.v===v&&p>1;
   return inRange(w.v)}
 const tgt=()=>TS.type==='n'?TS.q[TS.i]+1:TS.q[TS.i];
 function startTest(type,list){const q=list||testPool(type,S.settings.tN||10);
@@ -615,9 +617,10 @@ function drawT(){const b=$('tbar');b.hidden=false;
       (weak.length?'<p class="sub">احتاجت مساعدة: الآيات '+weak.map(lab).join('، ')+'.</p>':'<p class="sub">لا آية احتاجت مساعدة. أحسنت.</p>'):'<p class="sub">لم تُقيَّم أي آية.</p>')+
       '<div class="chips">'+(weak.length&&TS.type!=='s'?'<button class="btn pri" data-t="again">أعد الضعيفة ('+ar(weak.length)+')</button>':'')+'<button class="btn" data-t="close">إغلاق</button></div>';return}
   const v=TS.q[TS.i],T2=TS.type;
-  const ins={c:'أكمل آية '+lab(v)+' غيباً، ثم اكشفها.',n:'اقرأ آية '+lab(v)+' ثم تلُ آية '+lab(v+1)+' غيباً، ثم اكشفها.',h:'سمّع آية '+lab(v)+' غيباً، ثم اكشفها.',r:'آية '+lab(v)+': ظاهر أول كلمة فقط. سمّعها ثم اكشفها.',s:'سمّع '+rlab(R.from,R.to)+' متصلة، ثم اكشفها وقيّم كل آية.'}[T2];
-  b.innerHTML='<h2>اختبر نفسي: '+TNAME[T2]+(T2==='s'?'':' · '+ar(TS.i+1)+' من '+ar(TS.q.length))+'</h2><p class="sub">'+ins+' المس أي كلمة مخفية لكشفها وحدها (تُحسب مساعدة).</p>'+
-   (TS.shown?'<div class="g4">'+GR.map(([l,g,c])=>'<button class="btn '+c+'" data-t="g'+g+'">'+l+'</button>').join('')+'</div>':'<div class="chips"><button class="btn pri" data-t="show">اكشف</button></div>')+
+  const ins={q:'سمّع '+lab(v)+' من حفظك (ظاهر أول كلمة فقط)، ثم اضغط «اكشف» وقارن.',c:'أكمل آية '+lab(v)+' غيباً، ثم اكشفها.',n:'اقرأ آية '+lab(v)+' ثم تلُ آية '+lab(v+1)+' غيباً، ثم اكشفها.',h:'سمّع آية '+lab(v)+' غيباً، ثم اكشفها.',r:'آية '+lab(v)+': ظاهر أول كلمة فقط. سمّعها ثم اكشفها.',s:'سمّع '+rlab(R.from,R.to)+' متصلة، ثم اكشفها وقيّم كل آية.'}[T2];
+  b.innerHTML='<h2>'+(T2==='q'?'':'اختبر نفسي: ')+TNAME[T2]+(T2==='s'?'':' · '+ar(TS.i+1)+' من '+ar(TS.q.length))+'</h2><p class="sub">'+ins+(T2==='q'?'':' المس أي كلمة مخفية لكشفها وحدها (تُحسب مساعدة).')+'</p>'+
+   (TS.shown&&T2==='q'?'<div class="g4" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn ok" data-t="g3" style="min-height:60px;font-size:19px">✓ حفظتها</button><button class="btn" data-t="g1" style="min-height:60px;font-size:19px">تعثّرت</button><button class="btn bad" data-t="g0" style="min-height:60px;font-size:19px">نسيت</button></div>':
+    TS.shown?'<div class="g4">'+GR.map(([l,g,c])=>'<button class="btn '+c+'" data-t="g'+g+'">'+l+'</button>').join('')+'</div>':'<div class="chips"><button class="btn pri" data-t="show">اكشف</button></div>')+
    '<div class="chips" style="margin-top:6px"><button class="btn sm" data-t="skip"'+(T2==='s'?' hidden':'')+'>تخطَّ</button><button class="btn sm" data-t="end">إنهاء الاختبار</button></div>'}
 function gradeTest(g){const v=tgt(),x={k:'grade',v,g,m:TMODE[TS.type],h:helpN()};if(TS.type==='n'){x.ln=1;x.from=v-1}addEv([x]);TS.res.push({v,g});nextItem()}
 function nextItem(){TS.i++;if(TS.i<TS.q.length)testItem();else{TS.done=true;rev=new Set();paint();drawT()}}
@@ -663,7 +666,7 @@ let view='mus';
 function setView(v){view=v;[['mus','vM'],['plan','vP'],['stats','vS']].forEach(([s,b])=>{$(s).hidden=v!==s;$(b).setAttribute('aria-pressed',v===s);$(b).className='btn'+(v===s?' pri':'')});
   if(v==='plan')renderPlan();else if(v==='stats')renderStats();else showPage(page);scrollTo(0,0)}
 $('vM').onclick=()=>setView('mus');$('vP').onclick=()=>setView('plan');$('vS').onclick=()=>setView('stats');
-$('testB').onclick=()=>{setView('plan');const c=$('tcard');if(c)c.scrollIntoView({block:'start'})};
+$('testB').onclick=()=>{if(!startTest('q'))$('pstat').textContent='لا توجد آيات محفوظة بعد. علّم ما حفظته أولًا ثم اضغط «اختبرني».'};
 function exportObj(){return{app:'hifz',schema:4,exportedAt:new Date().toISOString(),events:S.ev,mk:Object.keys(S.mk),settings:S.settings,time:S.time,ward:S.ward}}
 function wardDone(d){const w=S.ward[d];if(!w||!w.length)return null;const D=HC.dnum(d);const mk={};
   [...S.ev].sort(HC.sortEv).forEach(e=>{if(HC.dnum(e.d)>D)return;if(e.k==='reset')for(const k in mk)delete mk[k];else if(e.k==='mark'||e.k==='init'||e.k==='grade')mk[e.v]=1;else if(e.k==='unmark')delete mk[e.v]});
@@ -691,9 +694,11 @@ function renderPlan(){
    '<h3>٢. التثبيت ('+ar(P.consol.length)+')</h3>'+(P.consol.length?'<p class="sub">آيات حُفظت خلال الأسبوع الماضي وغير مستحقة اليوم.</p>'+runHtml(P.consol,'range','سمّع'):'<p class="sub">لا آيات للتثبيت.</p>')+
    '<h3>٣. الجديد ('+ar(P.newIds.length)+')</h3>'+(ids.length?'<p class="sub">ورد اليوم: '+rlab(ids[0],ids[ids.length-1])+'.</p><div class="chips"><button class="btn pri" data-run="'+ids[0]+'-'+ids[ids.length-1]+'-none">احفظ في المصحف</button><button class="btn" data-more="1">أضف '+ar(s.target)+' آيات</button></div>':'<p class="sub">أتممت حفظ '+sName(S.settings.hs)+'. اختر سورة الحفظ التالية من الأعلى، وواصل المراجعة.</p>')+
    '<p class="sub" style="margin-top:8px">التقييم: دون تردد يرفع المستوى درجة واحدة؛ مع تردد يبقيه؛ بمساعدة يخفضه درجة ويعيدها غداً؛ لم أتذكر يخفضه درجتين ويعيدها غداً. تكرار التسميع في اليوم نفسه يُسجَّل كله، ويُعتمد أسوأ تقييم مرة واحدة. الفواصل: ١، ٢، ٤، ٧، ١٥، ٣٠، ٦٠، ١٢٠ يوماً.</p></div>';
-  h+='<div class="card" id="tcard"><h2>اختبر نفسي</h2><p class="sub">تعمل على صفحة المصحف نفسها، وكل نتيجة تُسجَّل وتؤثر في موعد المراجعة بالقواعد نفسها.</p>'+
+  h+='<div class="card" id="tcard"><h2>اختبرني</h2><p class="sub">كأن أحدًا يسمّع لك: تظهر أول كلمة من الآية، تسمّعها من حفظك، تضغط «اكشف» وتقارن، ثم تختار: حفظتها، تعثّرت، أو نسيت. يبدأ بالآيات المستحقة للمراجعة والضعيفة، وما نسيته يرجع لك قريبًا.</p>'+
+   '<button class="btn pri" data-test="q" style="width:100%;min-height:56px;font-size:20px">اختبرني</button><p class="sub" id="tmsg"></p>'+
+   '<details class="why" style="margin-top:10px"><summary>اختبارات متقدمة</summary>'+
    '<label class="f">عدد الآيات في الاختبار<select id="sTN">'+[5,10,15,20].map(v=>'<option value="'+v+'"'+(v===(s.tN||10)?' selected':'')+'>'+ar(v)+'</option>').join('')+'</select></label>'+
-   [['c','إكمال الآية','أول ثلث الآية ظاهر، وتكمل الباقي'],['n','الآية التالية','آية ظاهرة، وتتلو التي بعدها (يقيس الربط)'],['h','الآيات كثيرة الخطأ','أعلى ١٠ آيات في نقاط الصعوبة'],['r','عشوائي','رقم الآية وأول كلمة فقط'],['s','المقطع كاملاً','المقطع المختار الآن: '+rlab(R.from,R.to)]].map(([k,l,d])=>'<div class="run"><span><b>'+l+'</b><br><small>'+d+'</small></span><button class="btn sm pri" data-test="'+k+'">ابدأ</button></div>').join('')+'<p class="sub" id="tmsg"></p></div>';
+   [['c','إكمال الآية','أول ثلث الآية ظاهر، وتكمل الباقي'],['n','الآية التالية','آية ظاهرة، وتتلو التي بعدها (يقيس الربط)'],['h','الآيات كثيرة الخطأ','أعلى ١٠ آيات في نقاط الصعوبة'],['r','عشوائي','رقم الآية وأول كلمة فقط'],['s','المقطع كاملاً','المقطع المختار الآن: '+rlab(R.from,R.to)]].map(([k,l,d])=>'<div class="run"><span><b>'+l+'</b><br><small>'+d+'</small></span><button class="btn sm pri" data-test="'+k+'">ابدأ</button></div>').join('')+'</details></div>';
   // log
   const L=HC.dayLog(S.ev,S.time,S.ward,N),T=today();
   let rows='',wk={act:0,ward:0,wardN:0,g:0,sum:0,min:0,marks:0};
